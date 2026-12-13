@@ -31,7 +31,14 @@ make test    # run the tests
 make run     # run the program
 ```
 
-Or with Docker:
+Or run everything inside a Linux container:
+
+```sh
+docker compose run --rm dev uv run pytest
+docker compose run --rm dev uv run pre-commit run --all-files
+```
+
+To run the packaged program:
 
 ```sh
 docker build -t app .

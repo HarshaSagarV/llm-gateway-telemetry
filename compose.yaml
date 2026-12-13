@@ -1,0 +1,23 @@
+services:
+  # Development container: run code, tests and checks on Linux.
+  dev:
+    image: ghcr.io/astral-sh/uv:python3.12-bookworm@sha256:85d4cb1afa769a7338e095b927bee941cf5ec92266c7424b3f6c0f2748567248
+    working_dir: /app
+    volumes:
+      - .:/app
+      # Keep the Linux virtual environment and caches out of the project folder
+      - venv:/opt/venv
+      - cache:/cache
+    environment:
+      UV_PROJECT_ENVIRONMENT: /opt/venv
+      UV_CACHE_DIR: /cache/uv
+      UV_LINK_MODE: copy
+      PRE_COMMIT_HOME: /cache/pre-commit
+      # Let git trust the shared folder inside the container
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: /app
+
+volumes:
+  venv:
+  cache:
