@@ -1,0 +1,56 @@
+# Project name
+
+One sentence on what this does and who it helps.
+
+## Problem
+
+What goes wrong today, and why it matters.
+
+## Threat model
+
+| Question | Answer |
+|---|---|
+| What are we protecting? | |
+| Who is the attacker, and what can they do? | |
+| What is out of scope? | |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Input --> App --> Output
+```
+
+## Quickstart
+
+You need [uv](https://docs.astral.sh/uv/) and `make`.
+
+```sh
+make setup   # install dependencies and git hooks
+make test    # run the tests
+make run     # run the program
+```
+
+Or with Docker:
+
+```sh
+docker build -t app .
+docker run --rm app
+```
+
+## Results
+
+Numbers, compared with at least one baseline, and where it fails.
+
+## Limitations
+
+What this does not do, and what has not been tested.
+
+## What I would do next
+
+## Ethical use
+
+For learning and defensive research. Test only systems you own or have written
+permission to test. Use synthetic data: no real personal data or secrets.
+
+## Sources
