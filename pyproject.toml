@@ -1,7 +1,7 @@
 [project]
-name = "ai-sec-template"
+name = "llm-gateway-telemetry"
 version = "0.1.0"
-description = "Starter template for AI security projects"
+description = "LLM gateway that records privacy-aware events for abuse investigation"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"

@@ -1,6 +1,6 @@
-# Project name
+# llm-gateway-telemetry
 
-One sentence on what this does and who it helps.
+A gateway in front of an AI model that records privacy-aware events for abuse investigation. Early design stage: see [docs/design.md](docs/design.md).
 
 ## Problem
 
