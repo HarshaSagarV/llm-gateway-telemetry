@@ -38,6 +38,12 @@ docker compose run --rm dev uv run pytest
 docker compose run --rm dev uv run pre-commit run --all-files
 ```
 
+To start the gateway on `http://localhost:8000` (needs [Ollama](https://ollama.com/) running):
+
+```sh
+docker compose up gateway
+```
+
 To run the packaged program:
 
 ```sh
