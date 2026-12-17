@@ -44,6 +44,16 @@ To start the gateway on `http://localhost:8000` (needs [Ollama](https://ollama.c
 docker compose up gateway
 ```
 
+Every request needs a key in the header `Authorization: Bearer <key>`. The keys are made
+from a random secret, created on first use in `data/key_secret.txt` (not committed). To
+print the key for the test caller `key-01`:
+
+```sh
+docker compose run --rm dev uv run python -m app.keys key-01
+```
+
+An unknown key gets `401`. A key that sends more than 5 requests in 10 seconds gets `429`.
+
 To run the packaged program:
 
 ```sh

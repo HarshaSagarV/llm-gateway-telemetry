@@ -26,6 +26,9 @@ services:
     environment:
       # Ollama runs on the laptop, outside Docker
       OLLAMA_URL: http://host.docker.internal:11434
+      # Each key may send this many requests in this many seconds
+      RATE_LIMIT: ${RATE_LIMIT:-5}
+      RATE_WINDOW_SECONDS: ${RATE_WINDOW_SECONDS:-10}
     ports:
       - "127.0.0.1:8000:8000" # reachable from this laptop only
 
