@@ -116,9 +116,14 @@ def hide_by_meaning(text: str, placeholders: Placeholders) -> str:
     return "".join(pieces)
 
 
+def redact_all(texts: list[str]) -> tuple[list[str], int]:
+    """Hide secrets in several texts. The same secret gets the same placeholder in all of them."""
+    placeholders = Placeholders()
+    cleaned = [hide_by_meaning(hide_by_pattern(t, placeholders), placeholders) for t in texts]
+    return cleaned, placeholders.hidden
+
+
 def redact(text: str) -> tuple[str, int]:
     """Return the text with secrets hidden, and how many were hidden."""
-    placeholders = Placeholders()
-    text = hide_by_pattern(text, placeholders)
-    text = hide_by_meaning(text, placeholders)
-    return text, placeholders.hidden
+    cleaned, hidden = redact_all([text])
+    return cleaned[0], hidden

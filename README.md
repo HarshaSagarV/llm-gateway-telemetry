@@ -52,6 +52,8 @@ print the key for the test caller `key-01`:
 docker compose run --rm dev uv run python -m app.keys key-01
 ```
 
+Every request is recorded in `data/events/`: see [docs/log-schema.md](docs/log-schema.md).
+
 An unknown key gets `401`. A key that sends more than 5 requests in 10 seconds gets `429`.
 
 To run the packaged program:

@@ -34,6 +34,16 @@ def make_key(caller: str, secret: str) -> str:
     return f"sk-local-{digest[:32]}"
 
 
+def keyed_hash(value: str, secret: str, purpose: str) -> str:
+    """Return a short fingerprint of `value` that only someone with the secret can recreate.
+
+    The same value gives the same fingerprint, so records can be matched, but the value
+    cannot be read back out of it.
+    """
+    purpose_key = hmac.new(secret.encode(), purpose.encode(), hashlib.sha256).digest()
+    return hmac.new(purpose_key, value.encode(), hashlib.sha256).hexdigest()[:32]
+
+
 def main() -> None:
     """Print the key for the caller named on the command line."""
     caller = sys.argv[1] if len(sys.argv) > 1 else CALLERS[0]
