@@ -2,10 +2,13 @@
 
 [![CI](https://github.com/HarshaSagarV/llm-gateway-telemetry/actions/workflows/ci.yml/badge.svg)](https://github.com/HarshaSagarV/llm-gateway-telemetry/actions/workflows/ci.yml)
 
-A gateway in front of an AI model that records privacy-aware events for abuse
-investigation. It checks who is asking, limits how fast they can ask, hides secrets in what
-it saves, and writes one searchable record for every request. For the design reasoning, see
-[docs/design.md](docs/design.md).
+A gateway that turns AI model traffic into evidence for abuse investigations. It redacts
+secrets before saving, keeps the text readable for an analyst, and fails closed: if a record
+can't be written, the request is refused. In a replay of 1,000 synthetic requests, every
+request was recorded and none of the 100 planted fake secrets stayed readable.
+
+It also checks who is asking with a key and limits how fast each key can ask. For the design
+reasoning, see [docs/design.md](docs/design.md).
 
 ## Problem
 
