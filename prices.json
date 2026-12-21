@@ -1,0 +1,4 @@
+{
+  "_note": "Example rates in US dollars per million tokens, not real prices. Replace them with your provider's rates. The * entry applies to any model not listed.",
+  "*": {"input_per_million": 0.5, "output_per_million": 1.5}
+}

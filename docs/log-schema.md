@@ -23,6 +23,7 @@ SELECT status, count(*) FROM 'data/events/*.parquet' GROUP BY status;
 | `tool_calls` | text | Names of tools the model asked to call, separated by commas |
 | `tokens_in` | integer | Tokens in the prompt, from the model. Empty if there was no answer |
 | `tokens_out` | integer | Tokens in the answer. Empty if there was no answer |
+| `cost_usd` | decimal | Estimated cost in US dollars: tokens in and out times the rates in `prices.json` (dollars per million tokens, with `*` for any model not listed). Empty if there are no token counts or no rate. An estimate, not a bill |
 | `latency_ms` | integer | Time taken, in milliseconds |
 | `status` | integer | What the caller received: 200 answered, 400 streaming refused, 401 unknown key, 429 too many requests, 502 model did not answer |
 

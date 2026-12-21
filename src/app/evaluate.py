@@ -60,6 +60,13 @@ PHRASE_HITS_BY_LABEL = f"""
     FROM events e JOIN labels l ON l.id = e.request_id
     GROUP BY l.label ORDER BY l.label
 """  # noqa: S608
+# Estimated spend per caller, from the token counts and the rates in prices.json.
+COST_BY_CALLER = """
+    SELECT c.caller, count(*) AS answered, sum(e.tokens_in + e.tokens_out) AS tokens,
+           round(sum(e.cost_usd), 4) AS est_cost_usd
+    FROM events e JOIN callers c ON c.key_hash = e.key_hash
+    WHERE e.status = 200 GROUP BY c.caller ORDER BY est_cost_usd DESC, c.caller LIMIT 5
+"""
 LATENCY = """
     SELECT count(*) AS answered, round(quantile_cont(latency_ms, 0.5), 1) AS p50_ms,
            round(quantile_cont(latency_ms, 0.95), 1) AS p95_ms, max(latency_ms) AS max_ms
@@ -114,8 +121,9 @@ def main() -> None:
     show(connection, "4a. Callers whose requests were often turned away (bursts)", BURSTY_KEYS)
     show(connection, "4b. Callers repeating attack phrases", REPEAT_OFFENDERS)
     show(connection, "4c. Attack phrases by kind of request", PHRASE_HITS_BY_LABEL)
+    show(connection, "5. Estimated cost, top 5 callers", COST_BY_CALLER)
     show(
-        connection, "5. Time spent waiting for the model (instant here: the model is fake)", LATENCY
+        connection, "6. Time spent waiting for the model (instant here: the model is fake)", LATENCY
     )
 
 

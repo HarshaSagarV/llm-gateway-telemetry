@@ -14,6 +14,7 @@ from typing import Any
 
 import duckdb
 
+from app import cost
 from app.keys import keyed_hash, load_secret
 from app.redact import redact_all
 
@@ -35,6 +36,7 @@ COLUMNS = [
     ("tool_calls", "VARCHAR"),
     ("tokens_in", "INTEGER"),
     ("tokens_out", "INTEGER"),
+    ("cost_usd", "DOUBLE"),  # estimate from prices.json, empty if unknown
     ("latency_ms", "INTEGER"),
     ("status", "INTEGER"),
 ]
@@ -114,6 +116,7 @@ def make_event(
         "tool_calls": tool_calls,
         "tokens_in": tokens_in,
         "tokens_out": tokens_out,
+        "cost_usd": cost.estimate(str(request.get("model") or ""), tokens_in, tokens_out),
         "latency_ms": latency_ms,
         "status": status,
     }

@@ -38,6 +38,8 @@ gives that team three things:
   the rate limit stops one runaway agent from flooding the model.
 - **A record:** every call becomes a searchable row, so you can ask who used the model,
   when, how much, and whether anyone tried abuse such as repeated jailbreak phrases.
+- **Cost:** each row carries an estimated cost, worked out from its token counts and a price
+  list you edit (`prices.json`), so spend per agent is one SQL query.
 
 It records and protects the calls that go through it. It does not judge whether an agent's
 actions are right, and the queries only find the patterns they are written to look for. The
@@ -122,6 +124,8 @@ Use the name of any model you have installed in Ollama in place of `<your-model>
 Streaming is not supported and is refused with `400`, so that nothing goes unrecorded.
 
 An unknown key gets `401`. A key that sends more than 5 requests in 10 seconds gets `429`.
+The cost estimate uses the example rates in `prices.json`: replace them with your provider's
+real prices (local models are free to run, so pick the rates you want to compare against).
 Every request is recorded in `data/events/`: see [docs/log-schema.md](docs/log-schema.md).
 
 ### Replaying the synthetic requests

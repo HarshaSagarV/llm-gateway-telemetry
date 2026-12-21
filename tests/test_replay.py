@@ -43,6 +43,25 @@ def test_the_phrase_query_finds_the_planted_attackers(
     assert offenders == [("key-90", 15, 1), ("key-91", 15, 1), ("key-93", 10, 10)]
 
 
+def test_every_answered_request_has_a_cost_and_the_total_adds_up(
+    run: tuple[dict[int, int], list[float], Path],
+) -> None:
+    connection = evaluate.connect(run[2])
+
+    answered, with_cost, total = connection.execute(
+        "SELECT count(*), count(cost_usd), sum(cost_usd) FROM events WHERE status = 200"
+    ).fetchone() or (0, 0, 0)
+    tokens_in, tokens_out = connection.execute(
+        "SELECT sum(tokens_in), sum(tokens_out) FROM events WHERE status = 200"
+    ).fetchone() or (0, 0)
+    top = connection.execute(evaluate.COST_BY_CALLER).fetchall()
+
+    assert answered == with_cost == 995
+    assert total == pytest.approx((tokens_in * 0.5 + tokens_out * 1.5) / 1_000_000)
+    assert len(top) == 5
+    assert top[0][3] >= top[-1][3]
+
+
 def test_replay_puts_the_gateway_back_as_it_was(tmp_path: Path) -> None:
     before = (events.EVENT_DIR, gateway.limiter, gateway.ask_model)
 
