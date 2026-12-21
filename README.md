@@ -1,5 +1,7 @@
 # llm-gateway-telemetry
 
+[![CI](https://github.com/HarshaSagarV/llm-gateway-telemetry/actions/workflows/ci.yml/badge.svg)](https://github.com/HarshaSagarV/llm-gateway-telemetry/actions/workflows/ci.yml)
+
 A gateway in front of an AI model that records privacy-aware events for abuse
 investigation. It checks who is asking, limits how fast they can ask, hides secrets in what
 it saves, and writes one searchable record for every request. For the design reasoning, see
@@ -135,7 +137,7 @@ You need [uv](https://docs.astral.sh/uv/) and `make`.
 ```sh
 make setup   # install dependencies and git hooks
 make test    # run the tests
-make run     # run the program
+make run     # print how to use the project
 ```
 
 Or run everything inside a Linux container:
@@ -145,7 +147,7 @@ docker compose run --rm dev uv run pytest
 docker compose run --rm dev uv run pre-commit run --all-files
 ```
 
-To run the packaged program:
+To build the container image and check it runs (it prints how to use the project):
 
 ```sh
 docker build -t app .
@@ -203,6 +205,10 @@ wrongly changed. No real personal data or secrets are used anywhere.
 
 For learning and defensive research. Test only systems you own or have written
 permission to test. Use synthetic data: no real personal data or secrets.
+
+## License
+
+[MIT](LICENSE). See also [SECURITY.md](SECURITY.md) for how to report a problem.
 
 ## Sources
 

@@ -1,6 +1,6 @@
 # Design note: llm-gateway-telemetry
 
-Status: draft
+Status: implemented as described below. The README has the results and limits.
 
 ## Problem
 
@@ -11,8 +11,8 @@ investigated. It is a log source for SIEM-style detection, not the detector itse
 
 ## How a request flows
 
-Client → gateway (rate limit, forward) → local model (Ollama) → gateway (redact,
-record) → client. The log is stored as Parquet and queried with DuckDB.
+Client → gateway (check key, rate limit, forward) → local model (Ollama) → gateway
+(redact, record) → client. The log is stored as Parquet and queried with DuckDB.
 
 ![Architecture diagram](gateway-architecture.png)
 
@@ -38,7 +38,7 @@ record) → client. The log is stored as Parquet and queried with DuckDB.
 
 | Threat | Response |
 |---|---|
-| Calling the model directly, around the gateway | Only the gateway can reach the model |
+| Calling the model directly, around the gateway | Out of scope for this build, where the model runs on the same computer. A deployment should put the model on a private network that only the gateway can reach |
 | Overloading the gateway | Rate limit per key; if it cannot log, it does not forward |
 | Unlogged paths, such as streaming | Reject what is not supported |
 | Session splitting | Record the key hash so sessions can be grouped |
@@ -48,8 +48,7 @@ record) → client. The log is stored as Parquet and queried with DuckDB.
 ## Done means
 
 1. 1,000 synthetic requests give exactly 1,000 events, including failed and rejected ones.
-2. A test shows the client cannot reach the model directly.
-3. Redaction is measured on planted fake data: caught, missed, wrongly masked.
-4. SQL queries find the abuse patterns planted in the test data.
-5. `docker compose up` starts it, the log schema is documented, p95 latency is reported,
-   and tests pass.
+2. Redaction is measured on planted fake data: caught, missed, wrongly masked.
+3. SQL queries find the abuse patterns planted in the test data.
+4. `docker compose up gateway` starts it, the log schema is documented, p95 latency is
+   reported, and tests pass.

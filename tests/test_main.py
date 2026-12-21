@@ -1,12 +1,11 @@
 import pytest
 
-from app.main import greet, main
+from app.main import main
 
 
-def test_greet() -> None:
-    assert greet("Harsha") == "Hello, Harsha!"
-
-
-def test_main_prints_greeting(capsys: pytest.CaptureFixture[str]) -> None:
+def test_main_explains_how_to_start(capsys: pytest.CaptureFixture[str]) -> None:
     main()
-    assert capsys.readouterr().out == "Hello, world!\n"
+
+    output = capsys.readouterr().out
+    assert "docker compose up gateway" in output
+    assert "python -m app.replay" in output
